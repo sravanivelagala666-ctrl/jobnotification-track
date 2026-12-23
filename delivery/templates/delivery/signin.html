@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign In</title>
+        {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h3>Sign In</h3>
+
+    <nav aria-label="Sign-in type">
+        <a href="{% url 'open_signin' %}?role=jobseeker" {% if role == 'jobseeker' %}aria-current="page"{% endif %}>Job Seeker</a>
+        <a href="{% url 'open_signin' %}?role=admin" {% if role == 'admin' %}aria-current="page"{% endif %}>Admin</a>
+    </nav>
+
+    {% if role == 'admin' %}
+        <p>Admin sign-in requires an account with the username <strong>admin</strong>. Create it from <a href="{% url 'open_signup' %}">Sign Up</a> first.</p>
+    {% endif %}
+
+    <form action="{% url 'signin' %}" method="POST">
+
+        {% csrf_token %}
+
+        <label>Username:</label>
+        <input type="text" name="username" value="{{ username }}" required>
+
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit">Sign In</button>
+        <button type="reset">Cancel</button>
+
+    </form>
+
+    {% if role == 'jobseeker' %}
+        <p>New here? <a href="{% url 'open_signup' %}">Create an account</a>.</p>
+    {% endif %}
+
+</body>
+</html>

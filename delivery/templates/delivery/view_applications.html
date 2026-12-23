@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Applications | Jobify</title>
+
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 24px;
+            font-family: Arial, sans-serif;
+            background: #f8f1df;
+            color: #263c32;
+        }
+
+        main {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        h1 {
+            color: #183c35;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(36, 75, 56, 0.06);
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #24735d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f6f4;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            background: #24735d;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        a:hover {
+            background: #1b604d;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 22px 14px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main>
+
+    <h1>View Candidate Applications</h1>
+
+    <p>Admin panel to view all submitted job-seeker applications.</p>
+
+    <div class="table-wrapper">
+    <table>
+
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Applicant Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Address</th>
+                <th>Applied Job</th>
+                <th>Company</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for app in applications %}
+
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ app.applicant.username }}</td>
+                <td>{{ app.applicant_email }}</td>
+                <td>{{ app.applicant_mobile }}</td>
+                <td>{{ app.applicant_address }}</td>
+                <td>{{ app.job.job_title }}</td>
+                <td>{{ app.job.company_name }}</td>
+                <td>{{ app.applied_at|date:"d M Y" }}</td>
+                <td>{{ app.status }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="9" style="text-align:center;">
+                    No candidate applications received yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+    </div>
+
+    <a href="{% url 'admin_home' %}">Back to Hiring Dashboard</a>
+
+</main>
+</body>
+</html>
