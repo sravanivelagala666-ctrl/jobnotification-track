@@ -1,2 +1,3 @@
-# JobNotificationTrack
-Jobify
+# Jobify
+
+Job notification tracking project (`jobnotification-track`).
